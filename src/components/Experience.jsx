@@ -1,113 +1,151 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import TiltCard from './TiltCard'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { InkRule, PressReveal, SheetUnfold } from './BroadsheetMotion'
+import { PRESS_EASE, PRESS_VIEWPORT } from '../utils/motionConstants'
 
 const jobs = [
   {
-    title: 'QA Automation Engineer ',
-    company: 'Teslon Technology',
+    title: 'Full Stack Engineer',
+    company: 'Teslon Technologies Private Limited',
     period: 'Feb 2026 – Present',
-    location: 'Bangalore, India',
+    location: 'Electronic City, Bangalore',
     points: [
-      'Built end-to-end and mobile test automation frameworks from scratch using WebdriverIO and Playwright, increasing test coverage by 40% and cutting manual QA effort by 60%.',
-      'Designed load testing pipelines with Artillery and performed security testing with Burp Suite Professional, identifying API bottlenecks and vulnerabilities while validating stability under a 30% increase in concurrent users.',
-      'Deployed and maintained applications on AWS and Oracle Cloud (OCI) using Linux (Ubuntu) servers, with Nginx as web server and reverse proxy including SSL/TLS setup.',
-      'Built CI/CD pipelines with Jenkins, automating build, test, and deployment with automated test suites as quality gates before release.',
-      'Containerized applications with Docker to keep environments consistent across development, testing, and production, simplifying deployments and rollbacks.',
-      'Handled server administration and monitoring, including shell scripting, log analysis, firewall and security group configuration, and production troubleshooting.',
-      'Used Model Context Protocol (MCP) servers with AI-assisted coding to speed up automation script delivery by over 50%.',
+      'Automated web and mobile testing using Playwright, WebdriverIO and Appium, increasing test coverage by 40% and reducing manual testing by 60%.',
+      'Independently performed VAPT on web applications and APIs using Burp Suite Professional and other security tools.',
+      'Identified and remediated security vulnerabilities in application code, dependencies and server configurations.',
+      'Load-tested applications using Artillery, validating stability under a 30% increase in concurrent users.',
+      'Built Jenkins and Docker CI/CD pipelines with automated tests as quality gates.',
+      'Managed company servers and infrastructure, working across AWS and OCI cloud environments, including Ubuntu, Nginx, SSL/TLS and Grafana monitoring.',
+      'Worked with LLMs, MCP servers and AI-assisted coding to accelerate automation script development by over 50%.',
+      'Built a personal AI agent to automate repetitive tasks and reduce manual effort.',
+      'Takes ownership of assigned work and continuously learns and adapts to new technologies.',
     ],
-    tech: ['WebdriverIO', 'Playwright', 'Artillery', 'Burp Suite', 'AWS', 'Oracle Cloud (OCI)', 'Linux', 'Nginx', 'Jenkins', 'Docker', 'MCP'],
+    tech: ['Playwright', 'WebdriverIO', 'Appium', 'VAPT', 'Burp Suite Professional', 'Artillery', 'Jenkins', 'Docker', 'AWS', 'OCI', 'Ubuntu', 'Nginx', 'SSL/TLS', 'Grafana', 'LLMs', 'MCP'],
   },
   {
     title: 'Software Developer',
-    company: 'Teslon Technology',
+    company: 'Teslon Technologies Private Limited',
     period: 'Jun 2025 – Jan 2026',
-    location: 'Bangalore, India',
+    location: 'Electronic City, Bangalore',
     points: [
-      'Owned end-to-end feature delivery for hospital administration workflows — from requirements to production — writing new Vue 3 UI features and supporting REST APIs.',
-      'Designed and implemented Node.js, Express.js, and MongoDB REST APIs for patient data, hospital operations, and admin workflows.',
-      'Debugged and fixed production issues across frontend and backend, improving reliability and reducing recurring defects.',
-      'Built responsive Vue 3 interfaces that improved page load speed and usability for hospital staff.',
+      'Optimized Node.js, Express.js and MongoDB REST APIs, reducing average response time.',
+      'Built features and a responsive UI in Vue 3 for hospital administration workflows.',
+      'Designed database schemas and indexing strategies to speed up patient data retrieval.',
     ],
-    tech: ['Vue 3', 'Node.js', 'Express.js', 'MongoDB'],
+    tech: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Vue 3'],
   },
   {
     title: 'Software Engineer Intern',
-    company: 'Ekathva Innovations Pvt Ltd',
+    company: 'Ekathva Innovations Pvt. Ltd.',
     period: 'Aug 2022 – Dec 2022',
-    location: 'Bangalore, India',
+    location: 'Shimoga, Karnataka',
     points: [
-      'Built a Student Result Management System using Java Servlets, JSP, JDBC, and MySQL, deployed on AWS.',
-      'Improved system performance by 30% through query optimization, enhancing overall user experience.',
-      'Followed Agile practices for smooth iterative development and on-time deployment.',
+      'Developed a Student Result Management System using Java, JSP, JDBC, MySQL, and AWS.',
+      'Improved system performance by optimizing database queries.',
+      'Followed Agile practices for iterative development and deployment.',
     ],
-    tech: ['Java Servlets', 'JSP', 'JDBC', 'MySQL', 'AWS', 'Agile'],
+    tech: ['Java', 'JSP', 'JDBC', 'MySQL', 'AWS', 'Agile'],
   },
 ]
 
 export default function Experience() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const timelineRef = useRef(null)
+  const prefersReduced = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 35%'],
+  })
+  const railScaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
     <section className="np-page-section" id="experience" ref={ref}>
       <div className="np-broadsheet-wrapper">
 
         {/* ── Broadsheet Folio Header ── */}
-        <div className="np-folio-header font-mono">
+        <PressReveal y={-6} duration={0.45} className="np-folio-header font-mono">
           <span>PAGE 2 · INDUSTRIAL DISPATCHES &amp; CHRONICLES</span>
           <span>GENZ TIMES · PINTO EDITION</span>
-        </div>
+        </PressReveal>
 
-        <hr className="np-rule-thick" />
+        <InkRule className="np-rule-thick" />
 
-        <h2 className="np-section-headline font-headline">
-          CAREER CHRONICLES &amp; FIELD BULLETINS
-        </h2>
-        <p className="np-section-deck font-serif">
-          Documenting professional milestones across enterprise software engineering, resilient microservice delivery, and end-to-end automation architecture.
-        </p>
+        <PressReveal clip y={18} duration={0.7}>
+          <h2 className="np-section-headline font-headline">
+            CAREER CHRONICLES &amp; FIELD BULLETINS
+          </h2>
+        </PressReveal>
+        <PressReveal y={14} delay={0.1} duration={0.6}>
+          <p className="np-section-deck font-serif">
+            Documenting professional experience in software development, test automation, security assessment, and DevOps.
+          </p>
+        </PressReveal>
 
-        <hr className="np-rule-double" />
+        <InkRule className="np-rule-double" delay={0.12} />
 
-        <div className="np-dispatch-timeline">
-          {jobs.map((job, ji) => (
+        <div className="np-exp-timeline-wrap" ref={timelineRef}>
+          <div className="np-exp-rail" aria-hidden="true">
             <motion.div
-              key={ji}
-              className="np-dispatch-card"
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: ji * 0.15, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="np-dispatch-header">
-                <div>
-                  <div className="np-dispatch-role font-serif">{job.title}</div>
-                  <div className="np-dispatch-company font-headline">{job.company}</div>
-                </div>
-                <div className="np-dispatch-meta font-mono" style={{ textAlign: 'right' }}>
-                  <div style={{ color: 'var(--np-ink)', fontWeight: 700 }}>{job.period}</div>
-                  <div style={{ color: 'var(--np-ink-muted)' }}>{job.location}</div>
-                </div>
-              </div>
+              className="np-exp-rail__fill"
+              style={prefersReduced ? { scaleY: 1 } : { scaleY: railScaleY }}
+            />
+          </div>
 
-              <ul className="np-dispatch-list">
-                {job.points.map((p, i) => (
-                  <li key={i} className="font-body">
-                    {p}
-                  </li>
-                ))}
-              </ul>
+          <div className="np-dispatch-timeline">
+            {jobs.map((job, ji) => (
+              <SheetUnfold
+                key={ji}
+                className="np-dispatch-card"
+                delay={ji * 0.1}
+                fromX={ji % 2 === 0 ? -18 : 18}
+                fromRotate={ji % 2 === 0 ? -0.6 : 0.6}
+              >
+                <span className="np-exp-rail-node" aria-hidden="true" />
+                <div className="np-dispatch-header">
+                  <div>
+                    <div className="np-dispatch-role font-serif">{job.title}</div>
+                    <div className="np-dispatch-company font-headline">{job.company}</div>
+                  </div>
+                  <div className="np-dispatch-meta font-mono" style={{ textAlign: 'right' }}>
+                    <div style={{ color: 'var(--np-ink)', fontWeight: 700 }}>{job.period}</div>
+                    <div style={{ color: 'var(--np-ink-muted)' }}>{job.location}</div>
+                  </div>
+                </div>
 
-              <div className="np-article-card__tags" style={{ marginTop: '0.8rem' }}>
-                {job.tech.map(t => (
-                  <span key={t} className="np-tag-ink font-mono">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                <ul className="np-dispatch-list">
+                  {job.points.map((p, i) => (
+                    <motion.li
+                      key={i}
+                      className="font-body"
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={PRESS_VIEWPORT}
+                      transition={{ delay: Math.min(i * 0.04, 0.32), duration: 0.42, ease: PRESS_EASE }}
+                    >
+                      {p}
+                    </motion.li>
+                  ))}
+                </ul>
+
+                <div className="np-article-card__tags" style={{ marginTop: '0.8rem' }}>
+                  {job.tech.map((t, ti) => (
+                    <motion.span
+                      key={t}
+                      className="np-tag-ink font-mono"
+                      initial={{ opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={PRESS_VIEWPORT}
+                      transition={{ delay: Math.min(ti * 0.025, 0.3), duration: 0.3 }}
+                      whileHover={{ y: -2 }}
+                    >
+                      {t}
+                    </motion.span>
+                  ))}
+                </div>
+              </SheetUnfold>
+            ))}
+          </div>
         </div>
 
       </div>

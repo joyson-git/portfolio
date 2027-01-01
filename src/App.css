@@ -2354,7 +2354,7 @@
   max-height: 280px;
   object-fit: cover;
   display: block;
-  filter: sepia(0.28) grayscale(0.35) contrast(1.05);
+  filter: contrast(1.03);
   border: 1px solid var(--np-ink);
 }
 
@@ -6079,5 +6079,389 @@
   .cursor-dot,
   .cursor-ring {
     display: none;
+  }
+}
+
+/* =====================================================================
+   BROADSHEET EDITORIAL MOTION POLISH
+   ===================================================================== */
+
+.np-parallax-media {
+  overflow: hidden;
+  width: 100%;
+  background: var(--np-paper-card);
+}
+
+.np-parallax-media img {
+  will-change: transform;
+  transition: filter 0.35s ease;
+}
+
+.np-flagship__figure .np-parallax-media {
+  border: 1px solid var(--np-ink);
+}
+
+.np-flagship__figure .np-parallax-media img {
+  border: none;
+}
+
+.np-wire-figure:hover .np-parallax-media img,
+.np-flagship__figure:hover .np-parallax-media img {
+  filter: contrast(1.08) saturate(1.12);
+}
+
+[data-newspaper-edition="late"] .np-flagship__figure .np-parallax-media img {
+  filter: brightness(0.93) contrast(1.05);
+}
+
+/* Nav sliding active ink indicator */
+.np-running-header__link {
+  position: relative;
+  overflow: hidden;
+}
+
+.np-running-header__link.active {
+  background: transparent;
+  border-color: var(--np-ink);
+}
+
+.np-running-header__active-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--np-paper);
+  z-index: 0;
+}
+
+/* Projects sliding filter pill */
+.np-proj-filter-btn {
+  position: relative;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.68rem;
+  border: 1px solid var(--np-ink);
+  background: var(--np-paper);
+  color: var(--np-ink);
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.np-proj-filter-btn:hover {
+  transform: translateY(-1px);
+}
+
+.np-proj-filter-btn.is-active {
+  color: var(--np-bg);
+}
+
+.np-proj-filter-btn__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--np-ink);
+  z-index: 0;
+}
+
+/* Pause ticker smoothly on hover */
+.np-ticker-tape:hover .np-ticker-tape__track {
+  animation-play-state: paused;
+}
+
+/* Experience scroll-linked reading rail */
+.np-exp-timeline-wrap {
+  position: relative;
+  padding-left: 1.9rem;
+  margin-top: 1.5rem;
+}
+
+.np-exp-timeline-wrap .np-dispatch-timeline {
+  margin-top: 0;
+}
+
+.np-exp-rail {
+  position: absolute;
+  left: 0.55rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: var(--np-border-faint);
+}
+
+.np-exp-rail__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--np-ink);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.np-exp-rail-node {
+  position: absolute;
+  left: -1.68rem;
+  top: 1.65rem;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--np-ink);
+  background: var(--np-bg);
+  transform: rotate(45deg);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.np-dispatch-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.np-dispatch-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--np-ink);
+}
+
+.np-dispatch-card:hover .np-exp-rail-node {
+  background: var(--np-ink);
+  transform: rotate(45deg) scale(1.2);
+}
+
+/* Commodity box tactile hover + row nudge */
+.np-commodity-box {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.np-commodity-box:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px var(--np-ink);
+}
+
+.np-commodity-table tr td {
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.np-commodity-table tr:hover td {
+  transform: translateX(4px);
+  color: var(--np-ink);
+}
+
+/* Classified ad card tactile hover */
+.np-classified-ad {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.np-classified-ad:hover {
+  border-color: var(--np-ink);
+  box-shadow: 3px 3px 0px var(--np-ink);
+}
+
+.np-tag-ink,
+.np-flagship__service,
+.np-flagship__tech {
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.np-tag-ink:hover,
+.np-flagship__service:hover,
+.np-flagship__tech:hover {
+  background: var(--np-ink);
+  color: var(--np-bg);
+}
+
+.np-achievement-count {
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .np-exp-timeline-wrap {
+    padding-left: 0;
+  }
+
+  .np-exp-rail,
+  .np-exp-rail-node {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-ticker-tape__track,
+  .np-flagship__status,
+  .dot.pulse,
+  .np-simple-loader-spinner,
+  .np-kinetic-ribbon__track,
+  .np-1890-wire-track,
+  .np-live-beacon {
+    animation: none !important;
+  }
+}
+
+/* =====================================================================
+   KINETIC RIBBONS, LIVE TELEGRAPH WIRE & VINTAGE PRESS SEAL
+   ===================================================================== */
+
+.np-live-beacon {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--np-red);
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  box-shadow: 0 0 0 0 rgba(176, 36, 36, 0.7);
+  animation: np-beacon-pulse 1.8s ease-out infinite;
+}
+
+@keyframes np-beacon-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(176, 36, 36, 0.7);
+    transform: scale(0.95);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(176, 36, 36, 0);
+    transform: scale(1.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(176, 36, 36, 0);
+    transform: scale(0.95);
+  }
+}
+
+/* Live scrolling 1890 telegraph wire bar */
+.np-1890-wire-bar--live {
+  overflow: hidden;
+  gap: 0.75rem;
+}
+
+.np-1890-wire-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+.np-1890-wire-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: np-wire-scroll 28s linear infinite;
+}
+
+.np-1890-wire-bar--live:hover .np-1890-wire-track {
+  animation-play-state: paused;
+}
+
+@keyframes np-wire-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Rotating vintage press seal */
+.np-photo-frame--with-seal {
+  position: relative;
+}
+
+.np-photo-seal-anchor {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.np-press-seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 2px 3px 0px var(--np-ink);
+  cursor: pointer;
+}
+
+.np-press-seal__center {
+  position: absolute;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--np-ink);
+  letter-spacing: -0.04em;
+  pointer-events: none;
+}
+
+/* Full-width scroll-velocity kinetic broadsheet ribbons */
+.np-kinetic-ribbon {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.65rem 0;
+  border-top: 2px solid var(--np-ink);
+  border-bottom: 2px solid var(--np-ink);
+  user-select: none;
+}
+
+.np-kinetic-ribbon--ink {
+  background: var(--np-ink);
+  color: var(--np-bg);
+}
+
+.np-kinetic-ribbon--paper {
+  background: var(--np-paper);
+  color: var(--np-ink);
+}
+
+.np-kinetic-ribbon__scroll {
+  will-change: transform;
+}
+
+.np-kinetic-ribbon__track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  animation: np-ribbon-scroll 26s linear infinite;
+}
+
+.np-kinetic-ribbon__track.is-reverse {
+  animation-direction: reverse;
+}
+
+.np-kinetic-ribbon:hover .np-kinetic-ribbon__track {
+  animation-play-state: paused;
+}
+
+@keyframes np-ribbon-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.np-kinetic-ribbon__item {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(1rem, 2.2vw, 1.55rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.np-kinetic-ribbon__sep {
+  margin: 0 1.4rem;
+  font-size: 0.9em;
+  opacity: 0.72;
+}
+
+.np-transmit-wrap {
+  width: 100%;
+  display: flex;
+}
+
+@media (max-width: 640px) {
+  .np-photo-seal-anchor {
+    top: -12px;
+    right: -6px;
+    transform: scale(0.82);
   }
 }

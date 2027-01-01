@@ -1,11 +1,11 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { InkRule, PressReveal, SheetUnfold, EditionStamp } from './BroadsheetMotion'
 
 const educationItems = [
   {
-    degree: 'Bachelor of Engineering in Information Science and Engineering',
+    degree: 'B.E. in Information Science and Engineering',
     score: 'CGPA: 7.5/10',
-    institution: 'Jawaharlal Nehru New College of Engineering (V.T.U)',
+    institution: 'Jawaharlal Nehru New College of Engineering (VTU)',
     period: 'Nov 2020 – Jun 2023',
     location: 'Shimoga, Karnataka',
   },
@@ -20,41 +20,48 @@ const educationItems = [
 
 export default function Education() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
     <section className="np-page-section" id="education" ref={ref}>
       <div className="np-broadsheet-wrapper">
 
         {/* ── Broadsheet Folio Header ── */}
-        <div className="np-folio-header font-mono">
+        <PressReveal y={-6} duration={0.45} className="np-folio-header font-mono">
           <span>PAGE 7A · ACADEMIC ARCHIVES &amp; CREDENTIALS</span>
           <span>GENZ TIMES · PINTO EDITION</span>
-        </div>
+        </PressReveal>
 
-        <hr className="np-rule-thick" />
+        <InkRule className="np-rule-thick" />
 
-        <h2 className="np-section-headline font-headline">
-          ACADEMIC GAZETTE &amp; DEGREES
-        </h2>
-        <p className="np-section-deck font-serif">
-          Official engineering certifications and academic records in Information Science &amp; Computer Engineering.
-        </p>
+        <PressReveal clip y={18} duration={0.7}>
+          <h2 className="np-section-headline font-headline">
+            ACADEMIC GAZETTE &amp; DEGREES
+          </h2>
+        </PressReveal>
+        <PressReveal y={14} delay={0.1} duration={0.6}>
+          <p className="np-section-deck font-serif">
+            Official engineering certifications and academic records in Information Science &amp; Computer Engineering.
+          </p>
+        </PressReveal>
 
-        <hr className="np-rule-double" />
+        <InkRule className="np-rule-double" delay={0.12} />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.4rem' }}>
           {educationItems.map((edu, idx) => (
-            <motion.div
+            <SheetUnfold
               key={idx}
               className="np-article-card"
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: idx * 0.1, duration: 0.8 }}
+              delay={idx * 0.12}
+              fromX={idx === 0 ? -24 : 24}
+              fromRotate={idx === 0 ? -0.9 : 0.9}
             >
               <div className="np-article-card__header font-mono">
                 <span>DEGREE RECORD</span>
-                {edu.score && <span className="np-article-card__stamp font-mono">{edu.score}</span>}
+                {edu.score && (
+                  <EditionStamp delay={0.28 + idx * 0.1} restRotate={-2} className="np-article-card__stamp font-mono">
+                    {edu.score}
+                  </EditionStamp>
+                )}
               </div>
 
               <h3 className="np-article-card__title font-serif">{edu.degree}</h3>
@@ -64,7 +71,7 @@ export default function Education() {
               <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--np-ink-muted)' }}>
                 {edu.period} · {edu.location}
               </div>
-            </motion.div>
+            </SheetUnfold>
           ))}
         </div>
 

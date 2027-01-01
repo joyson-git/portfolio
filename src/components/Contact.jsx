@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { playHover, playClick } from '../utils/soundEffects'
+import { InkRule, PressReveal, SheetUnfold, EditionStamp, MagneticStamp } from './BroadsheetMotion'
+import { PRESS_EASE } from '../utils/motionConstants'
 
 const contactMethods = [
   {
@@ -16,22 +18,28 @@ const contactMethods = [
     icon: '📞',
   },
   {
+    label: 'LINKEDIN',
+    val: 'linkedin.com/in/joyson-pinto',
+    href: 'https://www.linkedin.com/in/joyson-pinto/',
+    icon: '💼',
+  },
+  {
     label: 'GITHUB',
     val: 'github.com/joyson-git',
     href: 'https://github.com/joyson-git',
     icon: '📦',
   },
   {
-    label: 'LINKEDIN',
-    val: 'linkedin.com/in/joyson-pinto',
-    href: 'https://www.linkedin.com/in/joyson-pinto/',
-    icon: '💼',
+    label: 'PORTFOLIO',
+    val: 'joyson.pinto77.workers.dev',
+    href: 'https://joyson.pinto77.workers.dev',
+    icon: '🌐',
   },
 ]
 
 export default function Contact() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const inView = useInView(ref, { once: true, amount: 'some' })
   const [form, setForm] = useState({ name: '', email: '', message: '', botcheck: false })
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'success' | 'error'
   const lastSubmitTime = useRef(0)
@@ -111,25 +119,33 @@ export default function Contact() {
       <div className="np-broadsheet-wrapper">
 
         {/* ── Broadsheet Folio Header ── */}
-        <div className="np-folio-header font-mono">
+        <PressReveal y={-6} duration={0.45} className="np-folio-header font-mono">
           <span>PAGE 6 · THE CLASSIFIEDS &amp; LETTERS TO THE EDITOR</span>
           <span>GENZ TIMES · PINTO EDITION</span>
-        </div>
+        </PressReveal>
 
-        <hr className="np-rule-thick" />
+        <InkRule className="np-rule-thick" />
 
-        <h2 className="np-section-headline font-headline">
-          CLASSIFIEDS &amp; LETTERS TO THE EDITOR
-        </h2>
-        <p className="np-section-deck font-serif">
-          Direct wire transmission, official classified inquiries, and urgent correspondence with the engineering newsroom.
-        </p>
+        <PressReveal clip y={18} duration={0.7}>
+          <h2 className="np-section-headline font-headline">
+            CLASSIFIEDS &amp; LETTERS TO THE EDITOR
+          </h2>
+        </PressReveal>
+        <PressReveal y={14} delay={0.1} duration={0.6}>
+          <p className="np-section-deck font-serif">
+            Direct wire transmission, official classified inquiries, and urgent correspondence with the engineering newsroom.
+          </p>
+        </PressReveal>
 
-        <hr className="np-rule-double" />
+        <InkRule className="np-rule-double" delay={0.12} />
 
         <div className="np-classifieds-layout">
           {/* Left: The Classifieds Coupon Box */}
-          <div className="np-classified-coupon">
+          <SheetUnfold
+            className="np-classified-coupon"
+            fromX={-28}
+            fromRotate={-0.8}
+          >
             <span className="np-coupon-cutout-tag font-mono">✂ CUT OUT &amp; KEEP</span>
 
             <h3 className="font-headline" style={{ fontSize: '1.25rem', marginTop: '0.4rem', borderBottom: '2px solid var(--np-ink)', paddingBottom: '0.3rem', color: 'var(--np-ink)' }}>
@@ -137,12 +153,12 @@ export default function Contact() {
             </h3>
 
             <p className="font-body" style={{ fontSize: '0.9rem', lineHeight: 1.5, margin: '0.8rem 0', color: 'var(--np-ink-body)' }}>
-              <strong>SOFTWARE ARCHITECT &amp; AUTOMATION SPECIALIST</strong> available for high-throughput enterprise engagements, distributed microservices, and end-to-end quality assurance. Ready for immediate deployment.
+              <strong>FULL STACK ENGINEER</strong> with experience in software development, test automation, security assessment, and DevOps.
             </p>
 
             <div className="np-classified-ad-grid">
-              {contactMethods.map(item => (
-                <a
+              {contactMethods.map((item, idx) => (
+                <motion.a
                   key={item.label}
                   href={item.href}
                   target="_blank"
@@ -151,24 +167,34 @@ export default function Contact() {
                   style={{ textDecoration: 'none', display: 'block' }}
                   onMouseEnter={playHover}
                   onClick={playClick}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.14 + idx * 0.06, duration: 0.45, ease: PRESS_EASE }}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <span>{item.icon}</span>
                     <h4 style={{ margin: 0 }}>{item.label}</h4>
                   </div>
                   <p style={{ marginTop: '0.4rem' }}>{item.val}</p>
-                </a>
+                </motion.a>
               ))}
             </div>
 
             <div style={{ marginTop: '1.2rem', padding: '0.6rem', border: '1px solid var(--np-border)', background: 'var(--np-paper)', fontSize: '0.72rem', fontFamily: 'var(--np-font-mono)' }}>
-              <strong>HOME DELIVERY HOTLINE:</strong> (+91) 91486 17356<br />
-              <strong>LOCATION BUREAU:</strong> Bangalore, Karnataka, India
+              <strong>PHONE:</strong> +91 9148617356<br />
+              <strong>LOCATION:</strong> Bangalore, India
             </div>
-          </div>
+          </SheetUnfold>
 
           {/* Right: Telegram Dispatch Form */}
-          <div className="np-telegram-box">
+          <SheetUnfold
+            className="np-telegram-box"
+            delay={0.08}
+            fromX={28}
+            fromRotate={0.8}
+          >
             <div className="np-telegram-header">
               <div>
                 <h3 className="font-headline" style={{ fontSize: '1.4rem', margin: 0, color: 'var(--np-ink)' }}>
@@ -178,9 +204,9 @@ export default function Contact() {
                   DIRECT CORRESPONDENCE TO JOYSON PINTO
                 </span>
               </div>
-              <div className="np-telegram-stamp">
+              <EditionStamp delay={0.35} restRotate={2} className="np-telegram-stamp">
                 EDITORIAL DESK<br />BANGALORE
-              </div>
+              </EditionStamp>
             </div>
 
             <form onSubmit={submit}>
@@ -234,19 +260,21 @@ export default function Contact() {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="np-transmit-btn font-headline"
-              >
-                {status === 'sending'
-                  ? 'DELIVERING LETTER...'
-                  : status === 'success'
-                    ? '✓ LETTER DELIVERED TO EDITOR'
-                    : 'SEND LETTER ➔'}
-              </button>
+              <MagneticStamp strength={0.14} className="np-transmit-wrap">
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="np-transmit-btn font-headline"
+                >
+                  {status === 'sending'
+                    ? 'DELIVERING LETTER...'
+                    : status === 'success'
+                      ? '✓ LETTER DELIVERED TO EDITOR'
+                      : 'SEND LETTER ➔'}
+                </button>
+              </MagneticStamp>
             </form>
-          </div>
+          </SheetUnfold>
         </div>
 
       </div>

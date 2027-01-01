@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jp-portfolio-v4'
+const CACHE_NAME = 'jp-portfolio-v5'
 const STATIC_ASSETS = [
   '/',
   '/favicon.svg',

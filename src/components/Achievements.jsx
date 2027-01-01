@@ -1,66 +1,75 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import {
+  InkRule,
+  PressReveal,
+  SheetUnfold,
+  EditionStamp,
+  CountUpStat,
+} from './BroadsheetMotion'
 
 const achievementsItems = [
   {
-    title: 'DPDZero Data Analyst Hackathon',
-    badge: 'Hackathon',
-    desc: 'Built an analytics dashboard using Python, Pandas, and scikit-learn.',
-  },
-  {
-    title: 'Leucine Hackathon',
-    badge: 'Hackathon',
-    desc: 'Contributed to a smart manufacturing project.',
-  },
-  {
     title: 'LeetCode',
+    count: 500,
     badge: '500+ Problems',
-    desc: 'Solved 500+ algorithmic problems across Data Structures & Algorithms.',
+    desc: 'Solved 500+ problems.',
+    link: 'https://leetcode.com/u/Joysonpinto',
+    linkLabel: 'leetcode.com/u/Joysonpinto',
   },
   {
     title: 'Coding Ninjas',
+    count: 200,
     badge: '200+ Problems',
-    desc: 'Solved 200+ competitive programming challenges.',
+    desc: 'Solved 200+ problems.',
   },
 ]
 
 export default function Achievements() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
     <section className="np-page-section" id="achievements" ref={ref}>
       <div className="np-broadsheet-wrapper">
 
         {/* ── Broadsheet Folio Header ── */}
-        <div className="np-folio-header font-mono">
+        <PressReveal y={-6} duration={0.45} className="np-folio-header font-mono">
           <span>PAGE 7B · HONOURS ROLL &amp; CITATIONS</span>
           <span>GENZ TIMES · PINTO EDITION</span>
-        </div>
+        </PressReveal>
 
-        <hr className="np-rule-thick" />
+        <InkRule className="np-rule-thick" />
 
-        <h2 className="np-section-headline font-headline">
-          HONOURS ROLL &amp; COMPETITIVE AWARDS
-        </h2>
-        <p className="np-section-deck font-serif">
-          Hackathon recognitions, competitive algorithmic challenges, and public open-source contributions.
-        </p>
+        <PressReveal clip y={18} duration={0.7}>
+          <h2 className="np-section-headline font-headline">
+            ACHIEVEMENTS
+          </h2>
+        </PressReveal>
+        <PressReveal y={14} delay={0.1} duration={0.6}>
+          <p className="np-section-deck font-serif">
+            Problem-solving milestones across LeetCode and Coding Ninjas.
+          </p>
+        </PressReveal>
 
-        <hr className="np-rule-double" />
+        <InkRule className="np-rule-double" delay={0.12} />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.2rem' }}>
           {achievementsItems.map((item, idx) => (
-            <motion.div
+            <SheetUnfold
               key={idx}
               className="np-article-card"
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: idx * 0.1, duration: 0.8 }}
+              delay={idx * 0.12}
+              fromX={idx === 0 ? -24 : 24}
+              fromRotate={idx === 0 ? -0.9 : 0.9}
             >
               <div className="np-article-card__header font-mono">
                 <span>OFFICIAL CITATION</span>
-                <span className="np-article-card__stamp font-mono">{item.badge}</span>
+                <EditionStamp delay={0.25 + idx * 0.1} restRotate={-2} className="np-article-card__stamp font-mono">
+                  {item.badge}
+                </EditionStamp>
+              </div>
+
+              <div className="font-headline np-achievement-count" style={{ fontSize: '2.6rem', lineHeight: 1, color: 'var(--np-ink)', marginBottom: '0.35rem' }}>
+                <CountUpStat value={item.count} suffix="+" duration={1.2} />
               </div>
 
               <h3 className="np-article-card__title font-serif" style={{ fontSize: '1.25rem' }}>
@@ -68,8 +77,22 @@ export default function Achievements() {
               </h3>
               <p className="font-body" style={{ color: 'var(--np-ink-body)', fontSize: '0.92rem', lineHeight: 1.5 }}>
                 {item.desc}
+                {item.link && (
+                  <>
+                    {' '}
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono"
+                      style={{ color: 'var(--np-ink)', textDecoration: 'underline', fontSize: '0.82rem' }}
+                    >
+                      {item.linkLabel} ↗
+                    </a>
+                  </>
+                )}
               </p>
-            </motion.div>
+            </SheetUnfold>
           ))}
         </div>
 

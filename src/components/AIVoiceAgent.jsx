@@ -3,11 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 const QUICK_PROMPTS = [
   'Who is Joyson Pinto?',
-  'Featured projects',
-  'Technical stack & skills',
+  'Featured project',
+  'Technical skills',
   'Work experience',
+  'Security & DevOps',
   'Education & degree',
-  'Hackathons & awards',
+  'Achievements',
   'Contact information'
 ]
 
@@ -67,93 +68,100 @@ const KNOWLEDGE_BASE = [
   {
     id: 'about',
     keywords: ['who is joyson', 'who are you', 'about joyson', 'about you', 'who', 'introduce'],
-    section: 'about',
+    section: 'hero',
     reply:
-      "Joyson Pinto is a Full Stack Developer based in Bangalore, India. He builds healthcare web applications using Vue 3, Node.js, Express dot js, and MongoDB, with strong backend fundamentals in Java and Spring Boot, plus experience in test automation and performance testing."
+      "Joyson Pinto is a Full Stack Engineer based in Bangalore, India, with experience in software development, test automation, security assessment, and DevOps. He builds applications, automates testing workflows, identifies and remediates vulnerabilities, and manages cloud infrastructure."
   },
   {
     id: 'current-role',
     keywords: ['current job', 'current role', 'where does he work', 'current company', 'teslon', 'present job'],
     section: 'experience',
     reply:
-      "Since February 2026, Joyson has been a QA Automation Engineer and Server Engineer at Teslon Technology in Bangalore. Before that, from June 2025 to January 2026, he was a Software Developer there building Vue 3 UIs and Node.js APIs for hospital workflows."
+      "Since February 2026, Joyson has been a Full Stack Engineer at Teslon Technologies Private Limited in Electronic City, Bangalore. Previously, from June 2025 to January 2026, he worked there as a Software Developer."
   },
   {
     id: 'experience',
     keywords: ['experience', 'work history', 'career', 'job history', 'employment'],
     section: 'experience',
     reply:
-      "Joyson is currently a QA Automation Engineer and Server Engineer at Teslon Technology since February 2026. From June 2025 to January 2026 he was a Software Developer there, optimizing Node.js APIs and building Vue 3 hospital admin UIs. Before that, he interned as a Software Engineer at Ekathva Innovations from August to December 2022."
+      "Joyson is a Full Stack Engineer at Teslon Technologies Private Limited since February 2026, handling test automation, VAPT, load testing, CI/CD, cloud infrastructure, and AI automation. From June 2025 to January 2026 he was a Software Developer at Teslon, and from August to December 2022 he was a Software Engineer Intern at Ekathva Innovations Pvt. Ltd. in Shimoga, Karnataka."
   },
   {
     id: 'internship',
     keywords: ['intern', 'ekathva', 'first job'],
     section: 'experience',
     reply:
-      "Joyson interned as a Software Engineer at Ekathva Innovations from August to December 2022. He built a Student Result Management System using Java Servlets, JSP, JDBC, and MySQL, deployed it on AWS, and improved system performance by 30 percent through query optimization."
+      "Joyson was a Software Engineer Intern at Ekathva Innovations Pvt. Ltd. in Shimoga, Karnataka from August to December 2022. He developed a Student Result Management System using Java, JSP, JDBC, MySQL, and AWS, improved system performance by optimizing database queries, and followed Agile practices."
   },
   {
     id: 'healthcare',
     keywords: ['healthcare', 'hospital', 'patient'],
     section: 'experience',
     reply:
-      "As a Software Developer at Teslon Technology, Joyson fixed production issues, shipped new hospital admin features in Vue 3, and wrote Node.js, Express, and MongoDB REST APIs. He now focuses on QA automation, security testing, and server engineering across AWS and Oracle Cloud."
+      "As a Software Developer at Teslon Technologies Private Limited, Joyson optimized Node.js, Express.js, and MongoDB REST APIs, built features and a responsive UI in Vue 3 for hospital administration workflows, and designed database schemas and indexing strategies to speed up patient data retrieval."
   },
   {
     id: 'ai-llm',
-    keywords: ['rag', 'llm', 'ollama', 'ai pipeline', 'artificial intelligence', 'ragas', 'mcp', 'model context protocol', 'ai-assisted'],
+    keywords: ['llm', 'ai agent', 'mcp', 'model context protocol', 'ai-assisted', 'cursor', 'antigravity', 'ai tools', 'artificial intelligence'],
     section: 'experience',
     reply:
-      "Joyson has hands-on AI experience: he implemented Retrieval-Augmented Generation pipelines using Ollama for local LLM interactions, added speech-to-text for accessibility, and evaluated LLM performance with the Ragas framework. He also uses MCP, the Model Context Protocol, for AI-assisted development to speed up automation script generation."
+      "Joyson works with LLMs, Model Context Protocol (MCP) servers, Cursor, Antigravity, and AI-assisted coding to accelerate automation script development by over 50 percent. He also built a personal AI agent to automate repetitive tasks and reduce manual effort."
   },
   {
     id: 'testing',
-    keywords: ['test automation', 'testing', 'playwright', 'webdriverio', 'artillery', 'load testing', 'qa', 'quality assurance'],
+    keywords: ['test automation', 'testing', 'playwright', 'webdriverio', 'appium', 'artillery', 'load testing', 'postman', 'qa', 'quality assurance'],
     section: 'skills',
     reply:
-      "As a QA Automation Engineer, Joyson built end-to-end and mobile automation frameworks with WebdriverIO and Playwright, raising coverage by 40 percent and cutting manual QA effort by 60 percent. He also runs Artillery load tests, Burp Suite security testing, Jenkins CI/CD quality gates, and uses MCP to speed up automation delivery by over 50 percent."
+      "Joyson automates web and mobile testing using Playwright, WebdriverIO, and Appium, increasing test coverage by 40 percent and reducing manual testing by 60 percent. He also uses Postman and load-tested applications with Artillery, validating stability under a 30 percent increase in concurrent users."
+  },
+  {
+    id: 'security',
+    keywords: ['security', 'vapt', 'burp suite', 'vulnerability', 'penetration'],
+    section: 'skills',
+    reply:
+      "Joyson independently performed VAPT on web applications and APIs using Burp Suite Professional and other security tools, and identified and remediated security vulnerabilities in application code, dependencies, and server configurations."
+  },
+  {
+    id: 'devops',
+    keywords: ['devops', 'cloud', 'aws', 'oci', 'oracle cloud', 'docker', 'jenkins', 'ci/cd', 'nginx', 'ubuntu', 'linux', 'grafana', 'ssl'],
+    section: 'skills',
+    reply:
+      "Joyson built Jenkins and Docker CI/CD pipelines with automated tests as quality gates, and managed company servers and infrastructure across AWS and Oracle Cloud (OCI), including Ubuntu Linux, Nginx, SSL/TLS, and Grafana monitoring."
   },
   {
     id: 'projects',
-    keywords: ['project', 'portfolio', 'repo', 'built', 'ecommerce', 'e-commerce'],
+    keywords: ['project', 'portfolio', 'repo', 'built', 'ecommerce', 'e-commerce', 'microservices'],
     section: 'projects',
     reply:
-      "Joyson's flagship project is Gully Store, an e-commerce Spring Boot microservices platform still in progress. It has 12 services with Eureka, API Gateway JWT RBAC, MongoDB per service, Kafka-ready notifications, Docker Compose, and Jenkins CI/CD. Customer flows for auth, catalog, cart, and order save already work; full checkout orchestration is being finished. Let me take you there."
+      "Joyson's featured project is an E-Commerce Microservices Platform built with Java 21, Spring Boot 3, Kafka, Docker, and OCI. It uses Spring Cloud Gateway, Eureka, per-service MongoDB databases, BCrypt and JWT gateway security, load-balanced RestTemplate calls, Jenkins automated builds, and Docker Compose deployment on an Oracle Cloud VM."
   },
   {
     id: 'skills',
     keywords: ['skill', 'stack', 'language', 'tech', 'technologies', 'tools'],
     section: 'skills',
     reply:
-      "Joyson's core stack spans Java and JavaScript for languages; Spring Boot, Node dot js, Express dot js, and microservices for backend; Vue 3, HTML, and CSS for frontend; MongoDB and MySQL for databases; Playwright, WebdriverIO, and Artillery for testing; and Git, Postman, Swagger, AWS, and MCP for tooling."
+      "Joyson's technical skills include Frontend: JavaScript, Vue 3; Backend: Java, Spring Boot, REST APIs; Testing: Playwright, WebdriverIO, Appium, Artillery, Postman; Security: VAPT, Burp Suite Professional, Vulnerability Remediation; DevOps and Cloud: AWS, Oracle Cloud (OCI), Docker, Jenkins, CI/CD, Nginx, Ubuntu Linux, Grafana; Databases: MongoDB, MySQL; and AI Tools: Model Context Protocol (MCP), Cursor, Antigravity."
   },
   {
     id: 'education',
     keywords: ['education', 'college', 'degree', 'university', 'study', 'diploma', 'cgpa'],
-    section: 'about',
+    section: 'education',
     reply:
-      "Joyson holds a Bachelor of Engineering in Information Science and Engineering from Jawaharlal Nehru New College of Engineering, VTU, with a CGPA of 7.5 out of 10, completed in 2023. Before that, he earned a Diploma in Computer Science from M.E.S.R.N. Shetty Polytechnic in Sirsi, Karnataka, in 2020."
+      "Joyson holds a B.E. in Information Science and Engineering from Jawaharlal Nehru New College of Engineering (VTU), Shimoga, Karnataka, with a CGPA of 7.5 out of 10 (November 2020 to June 2023), and a Diploma in Computer Science from M.E.S.R.N. Shetty Polytechnic, Sirsi, Karnataka (August 2017 to September 2020)."
   },
   {
     id: 'achievements',
-    keywords: ['achievement', 'hackathon', 'leetcode', 'coding ninjas', 'dpdzero', 'leucine', 'award'],
-    section: 'about',
+    keywords: ['achievement', 'leetcode', 'coding ninjas', 'award', 'problems'],
+    section: 'achievements',
     reply:
-      "Joyson has solved over 500 problems on LeetCode and 200-plus on Coding Ninjas. He built an analytics dashboard with Python, Pandas, and scikit-learn for the DPDZero Data Analyst Hackathon, and contributed to a smart manufacturing project at the Leucine Hackathon."
+      "Joyson has solved 500 plus problems on LeetCode at leetcode.com/u/Joysonpinto and 200 plus problems on Coding Ninjas."
   },
   {
     id: 'contact',
-    keywords: ['contact', 'hire', 'email', 'reach', 'phone', 'number', 'linkedin', 'github', 'connect'],
+    keywords: ['contact', 'hire', 'email', 'reach', 'phone', 'number', 'linkedin', 'github', 'connect', 'website'],
     section: 'contact',
     reply:
-      "You can reach Joyson at joysonpinto77@gmail.com."
-  },
-  {
-    id: 'freelance-remote',
-    keywords: ['freelance', 'remote', 'free', 'trial', 'contract', 'collaboration', 'part time', 'probation', 'pro bono'],
-    section: 'contact',
-    reply:
-      "Yes! Joyson is open to freelance projects and remote full-time roles worldwide. He is also open to working on an initial trial or pro-bono basis for the first few months to prove engineering excellence and deliver value first."
+      "You can reach Joyson in Bangalore, India at +91 9148617356 or joysonpinto77@gmail.com. His profiles are linkedin.com/in/joyson-pinto, github.com/joyson-git, and joyson.pinto77.workers.dev."
   },
   {
     id: 'resume',
@@ -165,7 +173,7 @@ const KNOWLEDGE_BASE = [
   {
     id: 'location',
     keywords: ['location', 'where is he based', 'based in', 'city', 'bangalore'],
-    section: 'about',
+    section: 'hero',
     reply: "Joyson is based in Bangalore, India."
   }
 ]
